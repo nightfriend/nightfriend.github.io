@@ -1,112 +1,411 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="freelancehunt" content="30f130433c6fd8c">
-    <title>NIGHTFRIEND</title>
-    <link rel="stylesheet" href="css/style.css">
-  </head>
-  <body> 
-    <div class="header"> 
-      <div class="header__body"> 
-        <div class="header__img"> <img src="img/moon.png" alt=""></div>
-        <div class="header__info">   
-          <nav> 
-            <ul>   
-              <li> <a href="#about">about me</a></li>
-              <li> <a href="#skills">skills</a></li>
-              <li> <a href="#works">works</a></li>
-              <li> <a href="#contact">contact </a></li>
-            </ul>
-          </nav>
-          <div class="header__logo"> 
-            <h1>nightfriend </h1>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game UX/UI Designer | Steam / PC</title>
+  <meta name="description" content="Game UX/UI portfolio (Steam / PC). Dark minimal / noir, system-driven interfaces." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Close to your mock: modern + readable -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<div id="cursor" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
+
+<body>
+  <!-- Background particles -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__title">GAME UX/UI DESIGNER</div>
+        <div class="brand__meta">STEAM / PC</div>
+      </div>
+
+      <nav class="topnav" aria-label="Primary">
+        <a class="topnav__link" href="#projects">PROJECTS</a>
+        <p>|</p>
+        <a class="topnav__link" href="#contacts">CONTACTS</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Left sidebar numbers (desktop) -->
+  <aside class="side" aria-label="Project navigation">
+    <ol class="side__list" id="sideList">
+      <!-- JS will populate to match project sections -->
+    </ol>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="brand__title">Khrystyna Chernysh</div>
+          <h1 class="hero__h1">GAME UX/UI DESIGNER</h1>
+          <div class="hero__sub">(STEAM / PC)</div>
+
+          <p class="hero__p">
+            This portfolio showcases selected UI/UX projects created across multiple game genres.
+          </p>
+          <p class="hero__p">
+            Most featured projects are commercial — either released or currently in development (alpha stage).
+            Projects were developed for Unity and Unreal Engine.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">VIEW PROJECTS</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <!-- Put your hero image here -->
+          <div class="frame">
+            <img class="frame__img" src="img/hero.png" alt="Project hero visual" />
           </div>
         </div>
       </div>
-    </div>
-    <div class="about" id="about">
-      <div class="about__body">
-        <div class="about__shapka"> 
-          <div class="shapka"> 
-            <div class="shapka__logo"> <img src="img/star1.png" alt=""></div>
-            <div class="shapka__name"> 
-              <h2>about me </h2>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title">PROJECTS</h2>
+      </div>
+
+      <!-- PROJECT 1 -->
+      <section class="project" id="p1" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">TACTICAL MISSION SYSTEM</h3>
+                <span class="pill">STRATEGY / TACTICAL</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Mission-based strategy interface focused on squad deployment, operative management, and recovery states.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Strategy</span>
+                <span class="chip">Tactical</span>
+                <span class="chip">Mission Flow</span>
+                <span class="chip">Squad Management</span>
+                <span class="chip">Status Readability</span>
+                <span class="chip">PC</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/q1.png" alt="Tactical mission UI - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/q2.png" alt="Tactical mission UI - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/q3.png" alt="Tactical mission UI - screen 3" />
             </div>
           </div>
         </div>
-        <div class="about__content"> 
-          <div class="about__text">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</div>
-          <div class="about__img"> <img src="img/me.png" alt=""></div>
-        </div>
-      </div>
-    </div>
-    <div class="skills" id="skills">
-      <div class="skills__body"> 
-        <div class="skills__shapka"> 
-          <div class="shapka"> 
-            <div class="shapka__logo"> <img src="img/star1.png" alt=""></div>
-            <div class="shapka__name"> 
-              <h2>skills </h2>
+      </section>
+
+      <!-- PROJECT 2 -->
+      <section class="project" id="p2" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Church / Schedule Dating Simulator</h3>
+                <span class="pill">DATING SIMULATOR</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Relationship-driven interface built around daily scheduling, mood dynamics, and character preference systems.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">RPG Systems</span>
+                <span class="chip">Narrative</span>
+                <span class="chip">Schedule System</span>
+                <span class="chip">Mood Mechanics</span>
+                <span class="chip">Relationship Progression</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/w1.png" alt="Corruption UI - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/w2.png" alt="Corruption UI - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/w3.png" alt="Corruption UI - screen 3" />
             </div>
           </div>
         </div>
-        <div class="skills__content"> 
-          <div class="skills__rainbow">
-            <div class="skills__color"> <span>html</span></div>
-            <div class="skills__color"> <span>css</span></div>
-            <div class="skills__color"> <span>sass</span></div>
-            <div class="skills__color"> <span>pug</span></div>
-            <div class="skills__color"> <span>js</span></div>
-            <div class="skills__color"> <span>figma</span></div>
-            <div class="skills__color"> <span>brain</span></div>
-          </div>
-          <div class="skills__cloud"><img src="img/cloudtwo.png" alt=""></div>
-        </div>
-      </div>
-    </div>
-    <div class="works" id="works">
-      <div class="works__body"> 
-        <div class="works__shapka"> 
-          <div class="shapka"> 
-            <div class="shapka__logo"> <img src="img/star2.png" alt=""></div>
-            <div class="shapka__name"> 
-              <h2>works </h2>
+      </section>
+
+      <!-- PROJECT 3 -->
+      <section class="project" id="p3" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Urban Cleaning Simulator</h3>
+                <span class="pill">SIMULATOR</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Task-oriented simulation UI designed for contract selection, navigation clarity, and progression feedback.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Simulator</span>
+                <span class="chip">Third-Person View</span>
+                <span class="chip">Casual</span>
+                <span class="chip">Task System</span>
+                <span class="chip">Map</span>
+                <span class="chip">Unreal</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/e1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/e2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/e3.png" alt="Urban interface - screen 3" />
             </div>
           </div>
         </div>
-        <div class="works__content"> 
-          <div class="works__clouds"> 
-            <div class="works__cloud"> <a href="https://nightfriend.github.io/daisy/"><img src="img/cloudone.png" alt="">
-                <p>daisy  </p></a></div>
-            <div class="works__cloud"> <a href="https://nightfriend.github.io/bicycle/"><img src="img/cloudone.png" alt="">
-                <p>b&w  </p></a></div>
-            <div class="works__cloud"> <a href="https://nightfriend.github.io/building/"><img src="img/cloudone.png" alt="">
-                <p>building </p></a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="contacts" id="contact">
-      <div class="contacts__body"> 
-        <div class="contacts__shapka">  
-          <div class="shapka">  
-            <div class="shapka__name"> 
-              <h2>contact    </h2>
+      </section>
+   <!-- PROJECT 3 -->
+      <section class="project" id="p4" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Fighting Game</h3>
+                <span class="pill">FIGHTING</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Combat-focused interface emphasizing player feedback, readability, and cinematic result screens.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Fighting Game</span>
+                <span class="chip">Arcade</span>
+                <span class="chip">Combat HUD</span>
+                <span class="chip">Result Screen</span>
+                <span class="chip">Gallery</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/r1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/r2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/r3.png" alt="Urban interface - screen 3" />
             </div>
           </div>
         </div>
-        <div class="contacts__content">  
-          <div class="contacts__sun"> <img src="img/sun.png" alt=""></div>
-          <div class="contacts__info"> 
-            <div class="contacts__contact"><a href="mailto:nightfriend@gmail.com">nightfriend@gmail.com  </a></div>
-            <div class="contacts__contact"><a href="https://t.me/nightfffriend">telegram</a></div>
-            <div class="contacts__contact"> <a href="https://github.com/nightfriend">github</a></div>
+      </section>
+      <!-- ... Добавь p4..p10 по тому же шаблону -->
+        <section class="project" id="p5" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Rock Band Management</h3>
+                <span class="pill">Management</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Stylized management UI supporting music selection, track progression, and performance feedback.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Music Game</span>
+                <span class="chip">Management</span>
+                <span class="chip">Track System</span>
+                <span class="chip">Music Maker</span>
+                <span class="chip">Save Screen</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/t1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/t2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/t3.png" alt="Urban interface - screen 3" />
+            </div>
           </div>
         </div>
+      </section>
+       <section class="project" id="p6" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Shelter</h3>
+                <span class="pill">STRATEGY</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Character-management interface built around room allocation, stat evaluation, and decision flows.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Management Sim</span>
+                <span class="chip">Strategy</span>
+                <span class="chip">Stats UI</span>
+                <span class="chip">Save Screen</span>
+                <span class="chip">Shelter Screen</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/y1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/y2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/y3.png" alt="Urban interface - screen 3" />
+            </div>
+          </div>
+        </div>
+      </section>
+       <section class="project" id="p7" data-project>
+        <div class="container project__grid">
+          <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Hotel Simulator</h3>
+                <span class="pill">Simulator</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Simulation interface focused on upgrades, economy flow, and reputation-based progression.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Simulator</span>
+                <span class="chip">Management</span>
+                <span class="chip">HUD</span>
+                <span class="chip">Upgrade Flow</span>
+                <span class="chip">Settings Screen</span>
+                <span class="chip">Unreal</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/u1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/u2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/u3.png" alt="Urban interface - screen 3" />
+            </div>
+          </div>
+        </div>
+      </section>
+       <section class="project" id="p8" data-project>
+        <div class="container project__grid">
+         <header class="project__head">
+                    <div class="project__titleRow">
+                <h3 class="project__title">Magic Dating Simulator</h3>
+                <span class="pill">DATING SIMULATOR</span>
+            </div>
+
+            <p class="project__desc project__desc--short">
+                Narrative-driven UI combining relationship systems, magical abilities, and character progression.
+            </p>
+
+            <div class="chips" aria-label="Project tags">
+                <span class="chip">Dating Sim</span>
+                <span class="chip">RPG Systems</span>
+                <span class="chip">Skill System</span>
+                <span class="chip">Settings Screen</span>
+                <span class="chip">Save Screen</span>
+                <span class="chip">Unity</span>
+            </div>
+          </header>
+
+          <div class="project__shots">
+            <div class="shot shot--main">
+              <img src="img/i1.png" alt="Urban interface - screen 1" />
+            </div>
+            <div class="shot">
+              <img src="img/i2.png" alt="Urban interface - screen 2" />
+            </div>
+            <div class="shot">
+              <img src="img/i3.png" alt="Urban interface - screen 3" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- Contacts -->
+    <section class="section" id="contacts">
+      <div class="container prose">
+        <h2 class="section__title">CONTACTS</h2>
+        <p class="contacts">
+          <a href="mailto:kkhrystyna.chernysh@gmail.com">kkhrystyna.chernysh@gmail.com</a>
+          <span class="dot">•</span>
+          <a href="https://t.me/nightffriend" rel="noopener">Telegram</a>
+          <span class="dot">•</span>
+          <a href="https://discordapp.com/users/537337266968723457/" rel="noopener">Discord</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© <span id="year"></span> nightfriend_ </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Mobile Projects Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Projects">
+      <div class="drawer__head">
+        <div class="drawer__title">Projects</div>
+        <button class="btn btn--ghost" id="closeProjects" type="button">Close</button>
+      </div>
+      <div class="drawer__list" id="drawerList">
+        <!-- JS will populate -->
       </div>
     </div>
-  </body>
+    <button class="drawer__backdrop" id="drawerBackdrop" aria-label="Close projects"></button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
 </html>
