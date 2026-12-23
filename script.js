@@ -1,3 +1,4 @@
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 /* =========================
    Portfolio interactions
    ========================= */
@@ -82,23 +83,21 @@ function throttle(fn, wait = 80) {
   const sideLinks = $$("[data-side-link]");
   if (!sideLinks.length) return;
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visible) return;
-
-      const activeId = visible.target.id;
-      sideLinks.forEach((a) => {
-        a.classList.toggle("is-active", a.getAttribute("href") === `#${activeId}`);
-      });
-    },
-    { threshold: [0.25, 0.5, 0.75] }
-  );
-
-  projects.forEach((sec) => io.observe(sec));
+  function updateActive() {
+    const line = innerHeight * .48;
+    const active = projects.findIndex(section => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= line && rect.bottom + 34 > line;
+    });
+    sideLinks.forEach((link,i) => {
+      link.classList.toggle("is-active",i === active);
+      if (i === active) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll",updateActive,{passive:true});
+  window.addEventListener("resize",updateActive);
+  updateActive();
 })();
 
 /* -------------------------
@@ -178,7 +177,7 @@ function throttle(fn, wait = 80) {
   const RED = { r: 188, g: 22, b: 24 };
 
   // More visible, but still tasteful
-  const COUNT = Math.floor(Math.min(20, Math.max(150, window.innerWidth / 12)));
+  const count = () => Math.max(6, Math.min(20, Math.round(innerWidth / 85)));
 
   function rand(min, max) {
     return Math.random() * (max - min) + min;
@@ -216,7 +215,7 @@ function throttle(fn, wait = 80) {
     };
   }
 
-  const dots = Array.from({ length: COUNT }, () => makeDot());
+  const dots = Array.from({ length: count() }, () => makeDot());
 
   function wrap(p) {
     const b = 70 * dpr;
@@ -242,7 +241,15 @@ function throttle(fn, wait = 80) {
     ctx.fillRect(0, 0, w, h);
   }
 
-  function tick() {
+  let frame, last = 0;
+  function tick(now) {
+    if (reduced.matches || document.hidden) return;
+    if (now - last < 30) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    last = now;
+    if (dots.length !== count()) dots.splice(0,dots.length,...Array.from({length:count()},makeDot));
     // Instead of clearRect (no trails), we fade slightly
     ctx.clearRect(0, 0, w, h);  
 
@@ -298,13 +305,15 @@ function throttle(fn, wait = 80) {
       ctx.fill();
     }
 
-    requestAnimationFrame(tick);
+    frame = requestAnimationFrame(tick);
   }
-
-  // init background with transparent black once (prevents first-frame “flash”)
-  ctx.fillStyle = "rgba(0,0,0,1)";
-  ctx.fillRect(0, 0, w, h);
-  requestAnimationFrame(tick);
+  function restart() {
+    cancelAnimationFrame(frame);
+    if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
+  }
+  reduced.addEventListener("change", restart);
+  document.addEventListener("visibilitychange", restart);
+  restart();
 })();
 
 
@@ -321,7 +330,7 @@ function throttle(fn, wait = 80) {
     for (const e of entries){
       if (e.isIntersecting) e.target.classList.add("is-visible");
     }
-  }, { threshold: 0.15 });
+  }, { threshold: 0.03, rootMargin:"0px 0px 80px" });
 
   targets.forEach(el => io.observe(el));
 })();
@@ -340,7 +349,7 @@ function throttle(fn, wait = 80) {
     if (!el) return;
 
     const y = el.getBoundingClientRect().top + window.scrollY - headerOffset();
-    window.scrollTo({ top: y, behavior: "smooth" });
+    window.scrollTo({ top: y, behavior: reduced.matches ? "instant" : "smooth" });
 
     // highlight
     el.classList.add("is-highlight");
@@ -391,30 +400,77 @@ function throttle(fn, wait = 80) {
   });
 })();
 
-/* -------------------------
-   Click-to-preview images
-   ------------------------- */
+
+// Fine pointer motion stays local to the hero.
 (() => {
-  const images = document.querySelectorAll(".shot img");
-  if (!images.length) return;
+  const hero = $('.hero'), monitor = $('.frame__img');
+  if (!hero || !monitor || !matchMedia('(pointer:fine)').matches) return;
+  hero.addEventListener('pointermove', e => {
+    if (reduced.matches || innerWidth <= 820) return;
+    const r = hero.getBoundingClientRect();
+    monitor.style.translate = ((e.clientX-r.left)/r.width-.5)*14+'px '+((e.clientY-r.top)/r.height-.5)*9+'px';
+  });
+  hero.addEventListener('pointerleave', () => monitor.style.translate = '');
+})();
 
-  const preview = document.createElement("div");
-  preview.className = "imgPreview";
-  preview.innerHTML = "<img alt='Preview'>";
-  document.body.appendChild(preview);
-
-  const previewImg = preview.querySelector("img");
-
-  images.forEach(img => {
-    img.style.cursor = "zoom-in";
-
-    img.addEventListener("click", () => {
-      previewImg.src = img.src;
-      preview.classList.add("is-open");
+// Native modal handles focus restoration and Escape.
+(() => {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'viewer';
+  dialog.setAttribute('aria-label','Project screenshots');
+  dialog.innerHTML = '<div class="stage"><img alt=""></div><nav aria-label="Gallery"><button aria-label="Previous">&#8592;</button><output></output><button aria-label="Next">&#8594;</button><button aria-label="Zoom in">+</button><button aria-label="Close" autofocus>&times;</button></nav>';
+  document.body.append(dialog);
+  const stage = $('.stage',dialog), image = $('img',stage);
+  const [prev,next,zoom,close] = $$('button',dialog);
+  let group, index, touch;
+  function setZoom(on,x=.5,y=.5) {
+    stage.classList.toggle('zoom',on);
+    zoom.textContent = on ? '−' : '+';
+    zoom.setAttribute('aria-label',on?'Zoom out':'Zoom in');
+    stage.scrollLeft = on ? x*stage.scrollWidth-stage.clientWidth/2 : 0;
+    stage.scrollTop = on ? y*stage.scrollHeight-stage.clientHeight/2 : 0;
+  }
+  function show(i,origin) {
+    index = (i+group.length)%group.length;
+    setZoom(false);
+    image.src = group[index].src;
+    image.alt = group[index].alt;
+    $('output',dialog).textContent = [index+1,group.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+    if (!reduced.matches) {
+      const r = origin?.getBoundingClientRect();
+      const start = r ? 'translate('+(r.left+r.width/2-innerWidth/2)+'px,'+(r.top+r.height/2-stage.clientHeight/2)+'px) scale('+Math.min(.85,r.width/innerWidth)+')' : 'scale(.985)';
+      image.animate([{opacity:.3,transform:start},{opacity:1,transform:'none'}],{duration:r?240:150,easing:'ease-out'});
+    }
+  }
+  $$('.project__shots').forEach(row=>{
+    const items = $$('.shot img',row);
+    items.forEach((item,i)=>{
+      item.tabIndex=0;
+      item.setAttribute('role','button');
+      item.setAttribute('aria-label','Open '+item.alt);
+      item.onclick=()=>{ group=items; dialog.showModal(); show(i,item); };
+      item.onkeydown=e=>{
+        if (e.key==='Enter'||e.key===' ') {e.preventDefault(); item.click();}
+      };
     });
   });
-
-  preview.addEventListener("click", () => {
-    preview.classList.remove("is-open");
-  });
+  close.onclick=()=>dialog.close();
+  prev.onclick=()=>show(index-1);
+  next.onclick=()=>show(index+1);
+  zoom.onclick=()=>setZoom(!stage.classList.contains('zoom'));
+  image.onclick=e=>setZoom(!stage.classList.contains('zoom'),e.offsetX/image.width,e.offsetY/image.height);
+  stage.onclick=e=>{if(e.target===stage)dialog.close();};
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowLeft') prev.click();
+    if(e.key==='ArrowRight') next.click();
+  };
+  stage.ontouchstart=e=>{touch=e.touches.length===1&&!stage.classList.contains('zoom')?e.touches[0]:null;};
+  stage.ontouchend=e=>{
+    if(!touch) return;
+    const dx=e.changedTouches[0].clientX-touch.clientX;
+    const dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) show(index+(dx<0?1:-1));
+  };
 })();
+
